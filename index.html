@@ -382,6 +382,57 @@ fieldset{border:0;margin:0;padding:0}
 .mclose{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:3px solid var(--ink);background:var(--sun);cursor:pointer;display:grid;place-items:center}
 .mclose svg{width:20px;height:20px}
 
+/* AI chat widget */
+.chat-fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));z-index:150;width:66px;height:66px;border-radius:50%;border:3px solid var(--ink);background:var(--sun);box-shadow:0 5px 0 var(--ink);cursor:pointer;display:grid;place-items:center;padding:0;transition:transform .2s ease}
+.chat-fab:hover{transform:translateY(-3px) rotate(-6deg)}
+.chat-fab svg{width:42px;height:42px}
+.chat-fab::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:3px solid var(--sun2);animation:ping 2.2s ease-out infinite;pointer-events:none}
+.chat-fab[aria-expanded=true]::after{display:none}
+@keyframes ping{from{transform:scale(.9);opacity:1}to{transform:scale(1.35);opacity:0}}
+.chat-hint{position:fixed;right:max(96px,calc(env(safe-area-inset-right) + 96px));bottom:calc(30px + env(safe-area-inset-bottom));z-index:150;max-width:min(260px,calc(100vw - 120px));text-align:left;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:18px 18px 4px 18px;padding:10px 14px;font:700 15px/1.35 var(--fb);box-shadow:0 4px 0 var(--ink);cursor:pointer;animation:pop .4s cubic-bezier(.3,1.5,.5,1)}
+.chat-hint[hidden]{display:none}
+@media(max-width:899px){.chat-fab{bottom:calc(88px + env(safe-area-inset-bottom))}.chat-hint{bottom:calc(98px + env(safe-area-inset-bottom))}}
+.chat{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(100px + env(safe-area-inset-bottom));z-index:160;width:min(400px,calc(100vw - 32px));height:min(620px,calc(100vh - 130px));display:flex;flex-direction:column;background:#fff;border:3px solid var(--ink);border-radius:26px;box-shadow:0 10px 0 var(--ink);overflow:hidden;transform-origin:bottom right;animation:pop .35s cubic-bezier(.3,1.4,.5,1)}
+.chat[hidden]{display:none}
+@media(max-width:899px){.chat{bottom:calc(168px + env(safe-area-inset-bottom));height:min(600px,calc(100vh - 200px))}}
+@media(max-width:600px){.chat{inset:0;width:auto;height:auto;border:0;border-radius:0;box-shadow:none;padding-top:env(safe-area-inset-top)}}
+.chat-hd{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--sky);border-bottom:3px solid var(--ink)}
+.chat-hd>svg{width:42px;height:42px;flex:none}
+.chat-hd b{display:block;font:800 19px/1.1 var(--fd)}
+.chat-hd small{display:block;color:var(--muted);font-weight:700;font-size:13px}
+.ib{width:44px;height:44px;border-radius:50%;border:3px solid var(--ink);background:#fff;cursor:pointer;display:grid;place-items:center;flex:none;padding:0;color:var(--ink)}
+.ib svg{width:20px;height:20px}
+#chat-voice[aria-pressed=true] .voff,#chat-voice[aria-pressed=false] .von{display:none}
+#chat-voice[aria-pressed=true]{background:var(--sun)}
+.chat-log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:#FBFAFF;overscroll-behavior:contain}
+.msg{max-width:88%;padding:10px 14px;border-radius:18px;border:2px solid var(--ink);font-size:16px;line-height:1.45;animation:msgin .3s ease both}
+.msg.bot{align-self:flex-start;background:#fff;border-bottom-left-radius:6px}
+.msg.me{align-self:flex-end;background:var(--sun);border-bottom-right-radius:6px}
+.msg p{margin:0}
+.msg .src{font-size:14px;color:var(--muted);margin-top:8px}
+.msg .src a{font-weight:800;color:var(--mintT)}
+.msg .rel{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.msg .rel button,.chips2 button{min-height:44px;padding:6px 12px;border:2px solid var(--ink);border-radius:999px;background:#fff;font:700 14px/1.2 var(--fb);color:var(--ink);cursor:pointer;text-align:left}
+.msg .rel button:hover,.chips2 button:hover{background:var(--sky)}
+.msg .lead-wrap{margin-top:10px}
+.msg .lead-form .btn{min-height:46px;padding:8px 16px;font-size:15px}
+.msg .ok{padding:4px 0}
+.msg .ok .chk{width:48px;height:48px}
+.msg .ok h3{font-size:18px}
+@keyframes msgin{from{opacity:0;transform:translateY(8px)}}
+.typing{display:flex;gap:5px;align-items:center;min-height:44px}
+.typing span{width:9px;height:9px;border-radius:50%;background:var(--muted);animation:blink 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}
+.typing span:nth-child(3){animation-delay:.3s}
+@keyframes blink{50%{opacity:.25;transform:translateY(-3px)}}
+.chips2{display:flex;flex-wrap:wrap;gap:8px;padding:8px 16px 10px;background:#FBFAFF}
+.chips2:empty{display:none}
+.chat-in{display:flex;gap:8px;padding:10px 12px;border-top:3px solid var(--ink);background:#fff}
+.chat-in input{flex:1;min-height:48px}
+.send{width:52px;height:52px;flex:none;border-radius:50%;border:3px solid var(--ink);background:var(--sun);cursor:pointer;display:grid;place-items:center;padding:0;color:var(--ink)}
+.send svg{width:22px;height:22px}
+.chat-disc{margin:0;padding:0 12px calc(8px + env(safe-area-inset-bottom));font-size:13px;color:var(--muted);text-align:center;background:#fff}
+
 /* scroll reveal */
 .js .rv{opacity:0;transform:translateY(26px) scale(.97);transition:opacity .6s ease,transform .6s cubic-bezier(.3,1.4,.5,1)}
 .js .rv.in{opacity:1;transform:none}
@@ -730,6 +781,31 @@ html{scroll-behavior:auto}
   </div>
 </footer>
 
+<!-- AI chat assistant: launcher, greeting bubble and chat window (logic in the script below) -->
+<button class="chat-fab" id="chat-fab" type="button" aria-controls="chat" aria-expanded="false" aria-label="Chat with the Finance Pro AI assistant">
+  <svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="30" cy="36" rx="20" ry="16" fill="#FFB4C6" stroke="#1E2A4A" stroke-width="3"/><path d="M34 22 l6 -9 l4 11" fill="#FF8FAB" stroke="#1E2A4A" stroke-width="3" stroke-linejoin="round"/><ellipse cx="50" cy="37" rx="6" ry="5" fill="#FF8FAB" stroke="#1E2A4A" stroke-width="2.5"/><circle cx="39" cy="31" r="2.6" fill="#1E2A4A"/><path d="M22 41 q5 4 10 0" fill="none" stroke="#1E2A4A" stroke-width="2.5" stroke-linecap="round"/><rect x="4" y="4" width="22" height="15" rx="7" fill="#fff" stroke="#1E2A4A" stroke-width="2.5"/><circle cx="10" cy="11.5" r="1.8" fill="#1E2A4A"/><circle cx="15" cy="11.5" r="1.8" fill="#1E2A4A"/><circle cx="20" cy="11.5" r="1.8" fill="#1E2A4A"/></svg>
+</button>
+<button class="chat-hint" id="chat-hint" type="button" hidden>Hi, I am your AI Finance Pro agent. I can help you with financial planning. Let me know your requests.</button>
+<section class="chat" id="chat" role="dialog" aria-labelledby="chat-t" hidden>
+  <div class="chat-hd">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="18" fill="#FFC83D" stroke="#1E2A4A" stroke-width="3"/><ellipse cx="31" cy="37" rx="18" ry="14" fill="#FFB4C6" stroke="#1E2A4A" stroke-width="3"/><ellipse cx="49" cy="37" rx="5" ry="4.5" fill="#FF8FAB" stroke="#1E2A4A" stroke-width="2.5"/><circle cx="38" cy="32" r="2.4" fill="#1E2A4A"/><rect x="24" y="23" width="12" height="3.5" rx="1.7" fill="#1E2A4A"/></svg>
+    <div style="flex:1"><b id="chat-t">Finance Pro assistant</b><small>AI helper · replies instantly</small></div>
+    <button class="ib" id="chat-voice" type="button" aria-pressed="true" aria-label="Turn voice greeting off">
+      <svg class="von" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4zM15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg>
+      <svg class="voff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4zM22 9l-6 6M16 9l6 6"/></svg>
+    </button>
+    <button class="ib" id="chat-x" type="button" aria-label="Close chat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="chat-log" id="chat-log" role="log" aria-live="polite" aria-label="Conversation"></div>
+  <div class="chips2" id="chat-chips"></div>
+  <form class="chat-in" id="chat-form" autocomplete="off">
+    <label for="chat-q" class="sr">Your question</label>
+    <input id="chat-q" type="text" maxlength="300" placeholder="Ask about saving, retirement, insurance...">
+    <button class="send" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5z"/></svg></button>
+  </form>
+  <p class="chat-disc">General information only, not financial advice.</p>
+</section>
+
 <!-- Mobile sticky call-to-action bar -->
 <div class="mbar" id="mbar"><a class="btn" href="#checklist">Free checklist</a><a class="btn btn-sun" href="#contact">Book free chat</a></div>
 
@@ -756,7 +832,13 @@ html{scroll-behavior:auto}
 const CONFIG = {
   businessName: "Finance Pro Agency",
   phone: "+1 (000) 000-0000",
-  email: "hello@yourfirm.com"
+  email: "hello@yourfirm.com",
+  /* Optional AI answers for the chat assistant. Leave "" to answer straight from the built-in
+     knowledge base (works with no server). To get AI-written answers, point this at YOUR OWN
+     server endpoint (e.g. a serverless function that calls an LLM). It receives JSON
+     {question, context:[{title,text,section}], history} and must return {"answer": "..."}.
+     Never put an AI provider's API key in this file: anyone can read it. */
+  chatEndpoint: ""
 };
 /* Form endpoint (e.g. Formspree https://formspree.io/f/abcdwxyz). Every form posts here with a
    "lead_source" field (quiz, checklist, popup, consultation). While it contains YOUR_FORM_ID the
@@ -985,7 +1067,7 @@ $("#ct-again").addEventListener("click", () => {okBox.hidden = true; form.hidden
 const pop = $("#pop");
 let lastFocus = null;
 const openPop = () => {
-  if (store.get("fpa-pop") || store.get("fpa-lead") || !pop.hidden) return;
+  if (store.get("fpa-pop") || store.get("fpa-lead") || !pop.hidden || !document.getElementById("chat").hidden) return;
   store.set("fpa-pop","1"); lastFocus = document.activeElement; pop.hidden = false;
   setTimeout(() => $("#pp-e").focus(), 50);
 };
@@ -998,6 +1080,183 @@ document.addEventListener("keydown", e => {
 });
 addEventListener("scroll", () => {const h = document.documentElement; if ((scrollY + innerHeight) / h.scrollHeight > .55) openPop();}, {passive:true});
 document.addEventListener("mouseout", e => {if (!e.relatedTarget && e.clientY <= 0 && innerWidth >= 900 && scrollY > 300) openPop();});
+
+/* =====================================================================
+   AI CHAT ASSISTANT: client-side RAG
+   1. Knowledge base = the extra guides below + text read from this page
+      (service cards, FAQ, how-it-works), so page edits flow into answers.
+   2. Retrieval = BM25 keyword ranking with synonyms and light stemming.
+   3. Answer = the best passage, its source section and related topics,
+      or an AI-written answer if CONFIG.chatEndpoint is set.
+   Edit KB_EXTRA to teach the assistant more.
+   ===================================================================== */
+const GREETING = "Hi, I am your AI Finance Pro agent. I can help you with financial planning. Let me know your requests.";
+const lstore = {get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const KB_EXTRA = [
+  {t:"About Finance Pro Agency", a:"#home", k:"about who are you company firm agency independent", x:"Finance Pro Agency is an independent financial planning firm for families. We help with retirement, children's education savings, insurance and protection, investing, budgeting and wills, explained in plain English and without sales pressure."},
+  {t:"Free consultation", a:"#contact", k:"book booking consultation appointment meeting free chat adviser advisor talk speak human person", x:"Your first 30-minute chat is free and there is no obligation. You can meet in person or by video call, with evenings available by appointment. Book it with the form on this page and we reply within one business day."},
+  {t:"Fees and costs", a:"#faq", k:"fee fees cost costs price pricing charge expensive pay much", x:"We explain our fees in writing before any paid work starts, so there are no surprises. The first consultation, the Money Health Check and the Family Money Checklist are all free."},
+  {t:"Contact details", a:"#contact", k:"contact phone email call address office location where hours open opening time", x:"Call " + CONFIG.phone + " or email " + CONFIG.email + ". We're open Monday to Friday, 9am to 6pm, and Saturdays by appointment. You can also book a free chat with the form on this page."},
+  {t:"Money Health Check quiz", a:"#health-check", k:"quiz score health check test assess assessment questions", x:"The Family Money Health Check is 5 quick questions that take about 2 minutes. You see your Family Money Score and your top next steps straight away, and can get a personal action plan by email."},
+  {t:"Savings calculator", a:"#calculator", k:"calculator calculate grow growth compound interest projection estimate how much", x:"The education and savings calculator shows how a monthly saving could grow. For example, $300 a month for 15 years at 5% a year comes to about $80,000, of which $54,000 is your own money. It is an illustration, not a guarantee."},
+  {t:"Free Family Money Checklist", a:"#checklist", k:"checklist download free guide pdf printable", x:"The Family Money Checklist is a free one-page printable with 12 steps, including your emergency fund target, an insurance quick-check, an education savings starter and wills and nominations. Enter your email in the checklist section to get it."},
+  {t:"Emergency fund", a:"#health-check", k:"emergency fund rainy day buffer cash safety net savings", x:"A common rule of thumb is to keep 3 to 6 months of essential expenses in easy-access savings. Single-income families or people with irregular pay often aim for the higher end. Build it before investing for long-term goals."},
+  {t:"Budgeting basics", a:"#services", k:"budget budgeting spending spend plan 50/30/20 monthly money manage", x:"A simple starting point is the 50/30/20 guide: about 50% of take-home pay for needs, 30% for wants and 20% for saving and paying down debt. Set your savings to move automatically on payday so they happen first."},
+  {t:"Paying off debt", a:"#services", k:"debt debts credit card loan loans pay off owe interest", x:"Pay at least the minimum on every debt, then put extra money toward the highest-interest debt first (the avalanche method), or the smallest balance first if quick wins keep you going (the snowball method). Keep your emergency fund growing while you do it."},
+  {t:"How much do I need to retire?", a:"#services", k:"retirement retire number pension how much need 4% rule", x:"A rough target is about 25 times the yearly spending you expect in retirement, which matches the 4% withdrawal guideline. Your real number depends on pensions, other income, health and when you stop work, and an adviser can work it out properly."},
+  {t:"Saving for children's education", a:"#calculator", k:"education school university college fees children child kids kid saving", x:"Start as early as you can and automate a monthly amount, because time does much of the work. Try the calculator to see how a monthly saving grows; an adviser can suggest suitable accounts where you live."},
+  {t:"Insurance basics", a:"#services", k:"insurance life cover protection critical illness income health medical", x:"Most families look at life cover, health cover, critical illness cover and income protection. Quick check: would your family cope if your income stopped for a year or more? We size cover to your family so you don't pay for what you don't need."},
+  {t:"Investing basics", a:"#services", k:"invest investing investment stocks shares funds portfolio diversify risk market", x:"For long-term goals, a diversified, low-cost mix of investments matched to your timeline and comfort with risk is the usual approach. Money you need within a few years is generally better kept in savings."},
+  {t:"Wills and nominations", a:"#services", k:"will wills estate inheritance guardian beneficiary nomination legacy", x:"A will sets out who receives your assets and who looks after your children. Also check the nominations or beneficiaries on insurance and pension policies, and review them after big life changes."},
+  {t:"Privacy of your details", a:"#privacy", k:"privacy data personal information safe secure confidential share sell", x:"Your details stay confidential. We only use them to reply to your request and never sell them."}
+];
+const harvest = () => {
+  const out = [];
+  $$("#services .card").forEach(c => out.push({t:$("h3", c).textContent, x:$("p", c).textContent, a:"#services"}));
+  $$("#faq details").forEach(d => out.push({t:$("summary", d).textContent, x:$("p", d).textContent, a:"#faq"}));
+  $$("#how .steps li").forEach(l => out.push({t:"How it works: " + $("h3", l).textContent, x:$("p", l).textContent, a:"#how"}));
+  return out;
+};
+const SECTION = {"#services":"Our services","#faq":"FAQ","#contact":"Book a free chat","#calculator":"Savings calculator","#checklist":"Free checklist","#health-check":"Money Health Check","#how":"How it works","#home":"Top of page","#privacy":"Privacy Policy"};
+const STOP = new Set("a an the and or but if of to in on for with at by from is are was were be been am i me my we our you your it its this that these those do does did can could would should shall what when where which who whom why there their them they he she his her as so not no yes about into than then too very just also any some more most get got have has had please tell know want need like".split(" "));
+const SYN = {kid:"child children education",kids:"child children education",child:"children education",children:"child education",school:"education",university:"education",college:"education",uni:"education",tuition:"education",pension:"retirement retire",retire:"retirement",retiring:"retirement",cover:"insurance protection",insure:"insurance",protect:"protection insurance",price:"cost fee",charge:"cost fee",cost:"fee",costs:"fee",expensive:"cost fee",stocks:"investing invest",shares:"investing invest",invest:"investing investment",save:"saving savings",budget:"budgeting",loan:"debt",credit:"debt",meet:"meeting consultation",appointment:"consultation book",book:"consultation appointment",adviser:"consultation",advisor:"consultation",talk:"consultation",call:"phone contact",phone:"contact",reach:"contact",online:"video",zoom:"video",rainy:"emergency",inherit:"inheritance estate will",estate:"will",checklist:"checklist download",quiz:"health check"};
+const stem = w => {
+  if (w.length > 3 && w.endsWith("s") && !w.endsWith("ss")) w = w.slice(0, -1);
+  if (w.length > 5 && w.endsWith("ing")) w = w.slice(0, -3);
+  if (w.length > 7 && w.endsWith("ment")) w = w.slice(0, -4);
+  return w;
+};
+const words = s => (String(s).toLowerCase().replace(/['’]s\b/g, "").match(/[a-z0-9%\/]+/g) || []).filter(w => !STOP.has(w));
+const toks = s => words(s).map(stem);
+const KB = KB_EXTRA.concat(harvest());
+KB.forEach(d => {d.tf = {}; const ts = toks(d.t + " " + d.t + " " + d.x + " " + (d.k || "")); d.len = ts.length; ts.forEach(t => d.tf[t] = (d.tf[t] || 0) + 1);});
+const DF = {}; KB.forEach(d => Object.keys(d.tf).forEach(t => DF[t] = (DF[t] || 0) + 1));
+const AVG = KB.reduce((s, d) => s + d.len, 0) / KB.length;
+const retrieve = q => {
+  const base = words(q), qt = new Set();
+  base.forEach(w => {qt.add(stem(w)); if (SYN[w]) toks(SYN[w]).forEach(x => qt.add(x));});
+  const N = KB.length, k1 = 1.4, b = .75;
+  return KB.map(d => {
+    let s = 0;
+    qt.forEach(t => {const f = d.tf[t]; if (!f) return; const idf = Math.log(1 + (N - DF[t] + .5) / (DF[t] + .5)); s += idf * f * (k1 + 1) / (f + k1 * (1 - b + b * d.len / AVG));});
+    return {d, s};
+  }).filter(r => r.s > 0).sort((x, y) => y.s - x.s);
+};
+
+const chatFab = $("#chat-fab"), chat = $("#chat"), log = $("#chat-log"), chatForm = $("#chat-form"), chatIn = $("#chat-q"), chipsBox = $("#chat-chips"), hint = $("#chat-hint"), voiceBtn = $("#chat-voice");
+const QUICK = ["How can you help my family?","Is the first chat free?","Saving for my kids' education","How much do I need to retire?","How big should my emergency fund be?","Book a free chat"];
+const history = [];
+let answers = 0, offered = false, leadId = 0;
+
+/* voice greeting (browser speech, spoken on the visitor's first click) */
+let voiceOn = lstore.get("fpa-voice") !== "off";
+const setVoiceBtn = () => {voiceBtn.setAttribute("aria-pressed", String(voiceOn)); voiceBtn.setAttribute("aria-label", voiceOn ? "Turn voice greeting off" : "Turn voice greeting on");};
+const speak = text => {
+  if (!voiceOn || !("speechSynthesis" in window)) return;
+  try {
+    const synth = window.speechSynthesis, u = new SpeechSynthesisUtterance(text), vs = synth.getVoices();
+    u.lang = "en-US"; u.rate = 1; u.pitch = 1.05;
+    const v = vs.find(v => /^en[-_](US|GB|AU)/i.test(v.lang) && /female|samantha|google us english|zira|aria|jenny|karen/i.test(v.name)) || vs.find(v => /^en/i.test(v.lang));
+    if (v) u.voice = v;
+    synth.cancel(); synth.speak(u);
+  } catch (e) {}
+};
+voiceBtn.addEventListener("click", () => {voiceOn = !voiceOn; lstore.set("fpa-voice", voiceOn ? "on" : "off"); setVoiceBtn(); if (!voiceOn) {try {speechSynthesis.cancel();} catch (e) {}}});
+setVoiceBtn();
+let greeted = !!store.get("fpa-greeted");
+document.addEventListener("click", e => {
+  if (greeted || e.target.closest("#chat-voice")) return;
+  greeted = true; store.set("fpa-greeted", "1");
+  speak(GREETING);
+  if (chat.hidden && !e.target.closest("#chat-fab")) {hint.hidden = false; setTimeout(() => {hint.hidden = true;}, 9000);}
+}, true);
+
+/* chat UI */
+const scrollLog = () => {log.scrollTop = log.scrollHeight;};
+const addMe = text => {const m = document.createElement("div"); m.className = "msg me"; m.textContent = text; log.appendChild(m); scrollLog();};
+const leadBox = q => {
+  leadId++;
+  const w = document.createElement("div"); w.className = "lead-wrap";
+  w.innerHTML = '<form class="lead-form" data-source="chatbot" novalidate><div class="f"><label for="cb-e' + leadId + '">Your email</label><input id="cb-e' + leadId + '" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="cb-err' + leadId + '"></div>' +
+    '<input type="hidden" name="chat_question"><button class="btn btn-sun" type="submit"><span class="spin" aria-hidden="true"></span><span class="bl">Ask an adviser</span></button><p class="err" id="cb-err' + leadId + '" aria-live="polite"></p><p class="note" style="margin:0">By sending, you agree to be contacted about your question.</p></form>' +
+    '<div class="ok" hidden tabindex="-1"><div class="chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div><h3>Thanks! An adviser will reply within one business day.</h3><p class="demo">Demo mode: set FORM_ACTION to receive these.</p></div>';
+  w.querySelector('[name="chat_question"]').value = q || "";
+  bindLeadForm(w.querySelector("form"));
+  return w;
+};
+const addBot = r => {
+  const m = document.createElement("div"); m.className = "msg bot";
+  const p = document.createElement("p"); p.textContent = r.text; m.appendChild(p);
+  if (r.link) {
+    const s = document.createElement("p"); s.className = "src"; s.textContent = "Read more: ";
+    const a = document.createElement("a"); a.href = r.link; a.textContent = SECTION[r.link] || "this page";
+    a.addEventListener("click", () => {if (innerWidth <= 600) closeChat(false);});
+    s.appendChild(a); m.appendChild(s);
+  }
+  if (r.related && r.related.length) {
+    const rel = document.createElement("div"); rel.className = "rel";
+    r.related.forEach(t => {const bt = document.createElement("button"); bt.type = "button"; bt.textContent = t; bt.addEventListener("click", () => ask(t)); rel.appendChild(bt);});
+    m.appendChild(rel);
+  }
+  if (r.form) m.appendChild(leadBox(r.q));
+  log.appendChild(m); scrollLog();
+};
+const respond = q => {
+  const s = q.trim().toLowerCase();
+  if (/^(hi|hello|hey|hiya|good (morning|afternoon|evening))\b/.test(s) && s.split(/\s+/).length <= 4)
+    return {text:"Hello! I can answer questions about financial planning, our services and fees, the free checklist, or help you book a free chat. What's on your mind?"};
+  if (/\b(thank|thanks|cheers)\b/.test(s) && s.split(/\s+/).length <= 5) return {text:"You're welcome! Anything else I can help with?"};
+  const human = /\b(book|booking|appointment|human|person|adviser|advisor|call me|speak to|talk to|contact|callback)\b/.test(s);
+  const ranked = retrieve(q);
+  if (!ranked.length || ranked[0].s < 1) {
+    offered = true;
+    return {q, docs:[], form:true, link:"#contact", text:"I'm not sure I have a good answer for that yet. One of our advisers can help: leave your email below and we'll reply within one business day, or book a free chat."};
+  }
+  const best = ranked[0];
+  const related = ranked.slice(1, 4).filter(r => r.s > best.s * .55 && r.d.t !== best.d.t).slice(0, 2).map(r => r.d.t);
+  answers++;
+  const form = human || (answers >= 3 && !offered && !store.get("fpa-lead"));
+  if (form) offered = true;
+  return {q, docs:ranked.slice(0, 3).map(r => r.d), text:best.d.x, link:best.d.a, related, form};
+};
+const ask = async q => {
+  q = String(q || "").trim(); if (!q) return;
+  chipsBox.innerHTML = "";
+  addMe(q); history.push({role:"user", content:q});
+  const t = document.createElement("div"); t.className = "msg bot typing"; t.setAttribute("aria-label", "Assistant is typing");
+  t.innerHTML = "<span></span><span></span><span></span>"; log.appendChild(t); scrollLog();
+  const r = respond(q);
+  if (CONFIG.chatEndpoint && r.docs && r.docs.length) {
+    try {
+      const res = await fetch(CONFIG.chatEndpoint, {method:"POST", headers:{"Content-Type":"application/json", Accept:"application/json"},
+        body:JSON.stringify({question:q, context:r.docs.map(d => ({title:d.t, text:d.x, section:d.a})), history:history.slice(-6)})});
+      if (res.ok) {const j = await res.json(); if (j && typeof j.answer === "string" && j.answer.trim()) r.text = j.answer.trim();}
+    } catch (e) {}
+  }
+  await new Promise(ok => setTimeout(ok, RM ? 150 : 550 + Math.min(700, r.text.length * 4)));
+  t.remove(); addBot(r); history.push({role:"assistant", content:r.text});
+};
+let chatReturn = null;
+const openChat = () => {
+  chatReturn = document.activeElement; chat.hidden = false; hint.hidden = true;
+  chatFab.setAttribute("aria-expanded", "true"); chatFab.setAttribute("aria-label", "Close chat");
+  if (innerWidth <= 600) document.body.style.overflow = "hidden";
+  if (!log.children.length) {
+    addBot({text:GREETING});
+    QUICK.forEach(qq => {const bt = document.createElement("button"); bt.type = "button"; bt.textContent = qq; bt.addEventListener("click", () => ask(qq)); chipsBox.appendChild(bt);});
+  }
+  setTimeout(() => chatIn.focus(), 60);
+};
+const closeChat = (refocus = true) => {
+  chat.hidden = true; document.body.style.overflow = "";
+  chatFab.setAttribute("aria-expanded", "false"); chatFab.setAttribute("aria-label", "Chat with the Finance Pro AI assistant");
+  if (refocus) chatFab.focus();
+};
+chatFab.addEventListener("click", () => {if (chat.hidden) openChat(); else closeChat();});
+hint.addEventListener("click", openChat);
+$("#chat-x").addEventListener("click", () => closeChat());
+chat.addEventListener("keydown", e => {if (e.key === "Escape") {e.stopPropagation(); closeChat();}});
+chatForm.addEventListener("submit", e => {e.preventDefault(); const q = chatIn.value; chatIn.value = ""; ask(q);});
 }
 </script>
 </body>
